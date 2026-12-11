@@ -28,7 +28,7 @@
 - [🧪 Testing](#-testing)
 - [📄 Documentation](#-documentation)
 - [⚠️ Known Limitations](#️-known-limitations)
-- [👨‍💻 Team](#-team)
+- [👥 Team](#-team)
 - [🙏 Acknowledgements](#-acknowledgements)
 - [📜 License](#-license)
 
@@ -184,7 +184,7 @@ There is no automated test project. Features were tested manually against the sa
 
 ---
 
-## 👨‍💻 Team
+## 👥 Team
 
 <table>
   <tr>
