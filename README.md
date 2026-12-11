@@ -17,9 +17,9 @@
 
 Movie Manager is a Windows desktop app that runs a cinema end to end. Customers sign up, pick a movie, a showtime and seats, add snacks, apply a voucher and pay; staff manage movies, halls, showtimes, customers and staff accounts, and follow revenue on charts.
 
-| Course | Team | Timeline | Status |
-| :-- | :-- | :-- | :-- |
-| IT008 · Visual Programming · UIT, VNU-HCM | 2 members | Nov 2025 | Completed |
+| Course | Lecturer | Team | Timeline | Status |
+| :-- | :-- | :-- | :-- | :-- |
+| IT008 · Visual Programming (Lập trình trực quan) · UIT, VNU-HCM | Dr. Nguyễn Thị Xuân Hương | 2 members | Nov 2025 | Completed |
 
 ## Highlights
 
@@ -141,4 +141,4 @@ There is no automated test project; features were tested by hand against the sam
   </tr>
 </table>
 
-<sub>Built for IT008 at the University of Information Technology, VNU-HCM, under the guidance of Nguyễn Thị Xuân Hương. Academic project — no open-source license is granted; all rights reserved by the authors.</sub>
+<sub>Built for IT008 at the University of Information Technology, VNU-HCM. Academic project — no open-source license is granted; all rights reserved by the authors.</sub>
