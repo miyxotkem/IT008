@@ -67,7 +67,7 @@ flowchart LR
 
 Most screens call one DAO per entity, which goes through `DataProvider` (connection string + parameter binding) and returns DTOs; a few management forms, such as adding showtimes or editing movies and staff, build their SQL and call `DataProvider` directly. The schema and sample data come from `Database/Data.sql`; the ER diagram is in `Database/Diagram.png`.
 
-<details>
+<details open>
 <summary><b>Tech stack</b></summary>
 <br />
 
@@ -82,7 +82,7 @@ Most screens call one DAO per entity, which goes through `DataProvider` (connect
 
 </details>
 
-<details>
+<details open>
 <summary><b>Project structure</b></summary>
 <br />
 
