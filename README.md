@@ -15,7 +15,7 @@
 
 ## Overview
 
-Movie Manager is a Windows desktop app that runs a cinema end to end. Customers sign up, pick a movie, a showtime and seats, add snacks, apply a voucher and pay; staff manage movies, halls, showtimes, customers and staff accounts, and follow revenue on charts.
+Movie Manager is a Windows desktop app for a cinema's ticket counter and back office. Staff sell tickets to customers — pick a movie, a showtime and seats, add snacks, apply a voucher and take payment. Admin accounts also get the management screens for movies, showtimes, snacks, vouchers, customers and staff, plus revenue charts.
 
 | Course | Lecturer | Team | Timeline | Status |
 | :-- | :-- | :-- | :-- | :-- |
@@ -26,8 +26,8 @@ Movie Manager is a Windows desktop app that runs a cinema end to end. Customers 
 <table>
   <tr>
     <td width="33%" valign="top">
-      <b>Booking flow</b><br />
-      <sub>Movie → showtime → seats → snacks → voucher → payment → ticket, in one guided path.</sub>
+      <b>Counter sales</b><br />
+      <sub>Movie → showtime → seats → snacks → voucher → payment → ticket, in one guided path for staff.</sub>
     </td>
     <td width="33%" valign="top">
       <b>Seat maps</b><br />
@@ -40,12 +40,12 @@ Movie Manager is a Windows desktop app that runs a cinema end to end. Customers 
   </tr>
   <tr>
     <td valign="top">
-      <b>Email password reset</b><br />
-      <sub>A verification code is mailed with MailKit before the password can be reset.</sub>
+      <b>Accounts by email</b><br />
+      <sub>Staff sign up and the admin is notified by email; forgotten passwords are reset with a code mailed through MailKit.</sub>
     </td>
     <td valign="top">
-      <b>Back office</b><br />
-      <sub>Manage movies, showtimes, customers and staff with shifts from dedicated forms.</sub>
+      <b>Admin back office</b><br />
+      <sub>Movies, showtimes, snacks, vouchers, customers and staff with shifts — screens shown only to admin accounts.</sub>
     </td>
     <td valign="top">
       <b>Revenue statistics</b><br />
@@ -62,9 +62,10 @@ flowchart LR
     DAO --> DP["DataProvider"]
     DP --> DB[("SQL Server<br/>MovieManager")]
     DAO -. "DTOs" .-> UI
+    UI -. "some forms" .-> DP
 ```
 
-Forms never write SQL. They call one DAO per entity, which goes through `DataProvider` (connection string + parameterised queries) and returns DTOs. The schema and sample data come from `Database/Data.sql`; the ER diagram is in `Database/Diagram.png`.
+Most screens call one DAO per entity, which goes through `DataProvider` (connection string + parameter binding) and returns DTOs; a few management forms, such as adding showtimes or editing movies and staff, build their SQL and call `DataProvider` directly. The schema and sample data come from `Database/Data.sql`; the ER diagram is in `Database/Diagram.png`.
 
 <details>
 <summary><b>Tech stack</b></summary>
