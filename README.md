@@ -1,174 +1,210 @@
 <!-- HEADER BANNER -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,100:e50914&height=200&section=header&text=🎬%20Movie%20Manager&fontSize=55&fontColor=ffffff&desc=Cinema%20Ticket%20Booking%20and%20Management%20System&descAlignY=75" width="100%" alt="Banner" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,100:e50914&height=200&section=header&text=🎬%20Movie%20Manager&fontSize=55&fontColor=ffffff&desc=Cinema%20Ticket%20Booking%20and%20Management%20System&descAlignY=75" width="100%" alt="Movie Manager banner" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
-  <img src="https://img.shields.io/badge/Language-C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white" alt="C#" />
-  <img src="https://img.shields.io/badge/Framework-WinForms-5C2D91?style=for-the-badge&logo=.net&logoColor=white" alt="WinForms" />
-  <img src="https://img.shields.io/badge/Database-SQL%20Server-CC2927?style=for-the-badge&logo=microsoft-sql-server&logoColor=white" alt="SQL Server" />
-  <img src="https://img.shields.io/badge/Graphics-OpenTK-000000?style=for-the-badge&logo=opengl&logoColor=white" alt="OpenTK" />
+  <img src="https://img.shields.io/badge/Course-IT008-0A66C2?style=for-the-badge" alt="Course IT008" />
+  <img src="https://img.shields.io/badge/UIT-VNU--HCM-003B73?style=for-the-badge" alt="UIT" />
+  <img src="https://img.shields.io/badge/C%23-.NET%20Framework%204.8-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET Framework 4.8" />
+  <img src="https://img.shields.io/badge/UI-WinForms%20%2B%20Guna%20UI2-5C2D91?style=for-the-badge&logo=windows&logoColor=white" alt="WinForms" />
+  <img src="https://img.shields.io/badge/Database-SQL%20Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="SQL Server" />
+</p>
+
+<p align="center">
+  <b>A Windows desktop app that runs a whole cinema: movies, showtimes, seats, tickets, snacks, vouchers, staff and revenue.</b>
 </p>
 
 ---
 
-## 🍿 Overview
+## 📑 Table of Contents
 
-**IT008_MovieManager** is a full-scale desktop application for managing an entire cinema's operations — not just a movie catalog. Developed as part of the software engineering curriculum (IT008), it covers the whole customer journey from account creation to seat selection, snack ordering, payment, and ticket issuance, alongside back-office tools for staff, inventory, vouchers, and revenue analytics.
+- [📖 Overview](#-overview)
+- [✨ Key Features](#-key-features)
+- [🏛️ System Architecture](#️-system-architecture)
+- [🛠️ Technology Stack](#️-technology-stack)
+- [📂 Project Structure](#-project-structure)
+- [🚀 Getting Started](#-getting-started)
+- [🧪 Testing](#-testing)
+- [📄 Documentation](#-documentation)
+- [⚠️ Known Limitations](#️-known-limitations)
+- [👨‍💻 Team](#-team)
+- [🙏 Acknowledgements](#-acknowledgements)
+- [📜 License](#-license)
 
-The application is built on a layered **DAO / DTO** architecture on top of WinForms, backed by a normalized SQL Server database (with an included ER diagram), and ships with the team's full project report (`BaoCaoDoAn.docx`).
+---
+
+## 📖 Overview
+
+**Movie Manager** is a WinForms application for managing a cinema's day-to-day operations. It covers the full customer journey — sign-up, movie and seat selection, snack ordering, voucher discounts, payment and ticket issuance — plus back-office tools for movies, showtimes, customers, staff and revenue statistics.
+
+| | |
+| :--- | :--- |
+| **Course** | IT008 — Visual Programming (Lập trình trực quan), class IT008.Q14 |
+| **University** | University of Information Technology (UIT), VNU-HCM |
+| **Type** | Team course project (2 members) |
+| **Timeline** | November 2025 |
+| **Status** | ✅ Completed |
 
 ---
 
 ## ✨ Key Features
 
-### 🔐 Authentication & Accounts
-- **Sign Up / Sign In** with account profile display and avatar support.
-- **Forgot Password flow** with OTP-style verification (`ForgetPassword` → `ForgetPassVerification` → `ResetPassConfirm`).
+### 🔐 Accounts
+- **Sign up / sign in** with an account profile view (`SignUp`, `SignIn`, `AccountDisplay`).
+- **Password recovery by email:** a verification code is sent over SMTP with MailKit, then the password is reset (`ForgetPassword` → `ForgetPassVerification` → `ResetPassConfirm`).
 
-### 🎥 Movie & Cinema Management
-- **Movie CRUD:** Add, edit, and browse movies with poster images (`MovieManage`, `Edit_MovieManage`, `MovieDisplay`, `SelectMovie`).
-- **Cinema & Screen Layout:** Manage cinema rooms and interactive seat-map layouts for seat selection (`Cinema`, `ScreenLayout1/2/3`), rendered with OpenTK for custom graphics.
-- **Showtime Scheduling:** Create and view showtimes per movie/screen (`ShowTimeManage`, `AddShowTime`, `Info_ShowTime`).
+### 🎥 Movies, Cinemas & Showtimes
+- **Movie management:** add, edit and browse movies with posters (`MovieManage`, `Edit_MovieManage`, `MovieDisplay`, `SelectMovie`).
+- **Cinema rooms & seat maps:** three screen layouts for interactive seat picking (`Cinema`, `ScreenLayout1/2/3`).
+- **Showtime scheduling:** create and inspect showtimes per movie and hall (`ShowTimeManage`, `AddShowTime`, `Info_ShowTime`).
 
 ### 🎟️ Ticketing & Payment
-- **Ticket Booking & Display:** Select seats/movies and generate tickets (`MovieTicket`, `TicketDisplay`).
-- **Payment Processing:** Multiple payment methods with a dedicated checkout flow (`Payment`, `PaymentMethod`).
-- **Vouchers & Discounts:** Apply and manage discount vouchers (`VoucherManage`, `VoucherInput`).
+- **Booking:** pick movie, showtime and seats, then issue tickets (`MovieTicket`, `TicketDisplay`).
+- **Checkout:** choose a payment method and complete the bill (`Payment`, `PaymentMethod`).
+- **Vouchers:** create discount vouchers manually or import them in bulk from Excel with MiniExcel (`VoucherManage`, `VoucherInput`).
 
-### 🍿 Concessions (Snacks)
-- **Snack Catalog & Ordering:** Manage snack inventory, let customers select snacks, and browse the snack menu (`SnackManage`, `Edit_SnackManage`, `SnackDisplay`, `SelectSnack`).
-- **Order History:** Track past snack orders (`History_SnackManage`).
+### 🍿 Snacks
+- **Snack catalogue & ordering** (`SnackManage`, `Edit_SnackManage`, `SnackDisplay`, `SelectSnack`) with order history (`History_SnackManage`).
 
-### 👥 People Management
-- **Customer Management:** Register, edit, and manage customer records (`CustomerManage`, `CustomerInput`, `Edit_CustomerManage`).
-- **Staff Management:** Manage staff accounts and roles (`StaffManage`, `Edit_StaffManage`).
+### 👥 People
+- **Customers:** register and edit customer records (`CustomerManage`, `CustomerInput`, `Edit_CustomerManage`).
+- **Staff:** manage staff accounts and shifts (`StaffManage`, `Edit_StaffManage`).
 
-### 📊 Analytics
-- **Revenue & Business Statistics:** Dedicated analytics and statistics dashboards for management (`Analyst`, `Statistics`).
-
-### 🛠️ Engineering Practices
-- **Layered Architecture:** Separate `DAO` (Data Access Object) and `DTO` (Data Transfer Object) layers decoupling the UI from raw SQL access.
-- **Data Validation & Parameterized Queries:** Input validation on forms and parameterized SQL to prevent injection.
-- **Documented Schema:** Included ER diagram (`Database/Diagram.png`) alongside the raw SQL setup script.
+### 📊 Statistics
+- **Revenue dashboards** by customer, movie, snack and staff, drawn with WinForms charts (`Statistics`, `Analyst`).
 
 ---
 
 ## 🏛️ System Architecture
 
-The project follows a layered **3-Tier-style architecture**, implemented concretely through WinForms + DAO + DTO:
+A classic **3-layer desktop architecture**: forms never write SQL directly; they go through DAO classes that return DTOs.
 
-1. **Presentation Layer (WinForms):** ~40 dedicated forms covering authentication, movie/cinema/showtime management, ticketing, payments, snacks, customers, staff, and analytics — each with a paired `.Designer.cs` and `.resx` resource file.
-2. **DTO Layer (`MovieManager/DTO`):** Plain data-transfer objects that carry structured data (movies, tickets, customers, etc.) between the UI and the data layer.
-3. **DAO Layer (`MovieManager/DAO`):** Handles all direct communication with SQL Server — executing queries/stored procedures and mapping results back into DTOs.
-4. **Database (SQL Server):** A normalized relational schema, provisioned via `Database/Data.sql`, with the full entity-relationship diagram provided in `Database/Diagram.png`.
+```mermaid
+flowchart LR
+    UI["WinForms UI<br/>(~35 forms, Guna UI2)"] --> DAO["DAO layer<br/>(MovieDAO, TicketDAO, …)"]
+    DAO --> DP["DataProvider<br/>(SqlConnection)"]
+    DP --> DB[("SQL Server<br/>MovieManager")]
+    DAO -. returns .-> DTO["DTO layer<br/>(Movie, Ticket, Bill, …)"]
+    DTO -. bound to .-> UI
+```
+
+1. **Presentation (`MovieManager/*.cs`):** one form per screen, each with its `.Designer.cs` and `.resx`.
+2. **DTO (`MovieManager/DTO`):** plain objects for movies, showtimes, seats, tickets, bills, customers, staff, snacks and vouchers.
+3. **DAO (`MovieManager/DAO`):** one class per entity; all go through `DataProvider`, which owns the connection string and runs parameterised queries.
+4. **Database:** a normalised SQL Server schema created by `Database/Data.sql` (ER diagram in `Database/Diagram.png`).
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Component | Technology | Description |
+| Component | Technology | Notes |
 | :--- | :--- | :--- |
-| **Frontend / GUI** | `C#` / `WinForms` | ~40 forms covering every part of the cinema workflow. |
-| **Graphics** | `OpenTK` | Used for rendering interactive screen/seat layouts. |
-| **Backend Logic** | `C#` (DAO/DTO) | Data access and transfer object layers. |
-| **Database** | `SQL Server` | Relational database management system. |
-| **Query Language** | `T-SQL` | Schema, queries, and stored procedures (`Database/Data.sql`). |
-| **IDE** | `Visual Studio` | Primary development environment (`MovieManager.sln`). |
-
----
-
-## 🗄️ Database Schema Overview
-
-The SQL Server database is normalized and covers the full cinema domain — movies, showtimes, screens/seats, customers, staff, tickets, payments, vouchers, and snacks. The complete schema is defined in `Database/Data.sql`, with a visual ER diagram provided at `Database/Diagram.png` for quick reference.
+| **Language / Runtime** | `C#` / `.NET Framework 4.8` | `WinExe` project, `MovieManager.sln` |
+| **UI** | `WinForms` + `Guna.UI2.WinForms` | Modern controls on every form |
+| **Charts** | `System.Windows.Forms.DataVisualization` | Revenue charts in `Statistics` |
+| **Database** | `Microsoft SQL Server` + `Microsoft.Data.SqlClient` | Schema & seed data in `Database/Data.sql` |
+| **Email** | `MailKit` / `MimeKit` | Password-reset verification codes |
+| **Excel import** | `MiniExcel` | Bulk voucher import (`Data/VoucherInput.xlsx`) |
+| **IDE** | `Visual Studio 2019/2022` | .NET desktop development workload |
 
 ---
 
 ## 📂 Project Structure
 
-Core folders in this repository:
-
-*   **`MovieManager`**: Main WinForms application — all forms, `DAO/`, `DTO/`, and resource assets (`Avatars/`, `CustomerProfilePicture/`, `Posters/`, `Snacks/`, `Resources/`).
-*   **`Database`**: SQL setup script (`Data.sql`) and the entity-relationship diagram (`Diagram.png`).
-*   **`Data`**: Supplementary data files used by the application.
-*   **`Report`**: The team's project report (`BaoCaoDoAn.docx`).
-*   **`Symbol`**: Icons/symbols used across the UI.
-*   **`MovieManager.sln`**: Visual Studio solution file.
+```text
+IT008/
+├── MovieManager/            # WinForms project
+│   ├── DAO/                 # Data access classes + DataProvider (connection string)
+│   ├── DTO/                 # Data transfer objects
+│   ├── *.cs / *.Designer.cs # One form per screen
+│   └── packages.config      # NuGet packages
+├── Database/
+│   ├── Data.sql             # Create schema + sample data (database: MovieManager)
+│   └── Diagram.png          # ER diagram
+├── Data/                    # Posters, snack images, Excel samples (Data.xlsx, VoucherInput.xlsx)
+├── Symbol/                  # UI icons
+├── Report/BaoCaoDoAn.docx   # Project report (Vietnamese)
+└── MovieManager.sln
+```
 
 ---
 
 ## 🚀 Getting Started
 
-Follow these instructions to set up the project on your local machine for development and testing.
-
 ### Prerequisites
-*   **Visual Studio 2019/2022** (with .NET desktop development workload installed)
-*   **Microsoft SQL Server** (Express or Developer edition)
-*   **SQL Server Management Studio (SSMS)** (Optional, but recommended for DB management)
+- Windows 10/11
+- **Visual Studio 2019/2022** with the *.NET desktop development* workload (.NET Framework 4.8)
+- **SQL Server** (Express or Developer) and optionally **SSMS**
 
-### Installation & Setup
+### 1. Clone
+```bash
+git clone https://github.com/miyxotkem/IT008.git
+cd IT008
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/miyxotkem/IT008_MovieManager.git
-   ```
+### 2. Create the database
+Open `Database/Data.sql` in SSMS and execute it. It creates and populates the `MovieManager` database.
 
-2. **Setup the Database:**
-   - Open SQL Server Management Studio (SSMS).
-   - Locate the `Data.sql` script inside the `/Database` folder of this repository.
-   - Execute the script to automatically generate the tables, relationships, and insert sample data.
-   - Refer to `Database/Diagram.png` for the full entity-relationship diagram.
+### 3. Configure the connection
+The connection string lives in `MovieManager/DAO/DataProvider.cs`. The default targets the local default instance with Windows authentication:
 
-3. **Configure the Connection String:**
-   - Open the `MovieManager.sln` solution in Visual Studio.
-   - Locate the `App.config` file inside the `MovieManager` project.
-   - Update the SQL Server connection string to match your local server credentials:
-   ```xml
-   <connectionStrings>
-       <add name="MovieManagerDB" 
-            connectionString="Data Source=YOUR_SERVER_NAME;Initial Catalog=MovieDB;Integrated Security=True" 
-            providerName="System.Data.SqlClient" />
-   </connectionStrings>
-   ```
+```csharp
+private string connectionSTR = @"Data Source=.;Initial Catalog=MovieManager;Integrated Security=True;Encrypt=False;TrustServerCertificate=True";
+```
 
-4. **Restore NuGet packages:**
-   - Ensure NuGet packages listed in `packages.config` (including OpenTK) are restored before building.
+Change `Data Source` if you use a named instance (e.g. `.\SQLEXPRESS`).
 
-5. **Build and Run:**
-   - Set the `MovieManager` project as the **Startup Project**.
-   - Press `F5` or click **Start** in Visual Studio to build and compile the application.
+### 4. Run
+Open `MovieManager.sln`, let Visual Studio restore NuGet packages, set **MovieManager** as the startup project and press **F5**.
+
+---
+
+## 🧪 Testing
+
+There is no automated test project. Features were tested manually against the sample data in `Database/Data.sql`; test scenarios are described in the project report.
 
 ---
 
 ## 📄 Documentation
 
-- **`Report/BaoCaoDoAn.docx`** — the full project report, covering requirements, design decisions, and implementation details.
-- **`Database/Diagram.png`** — entity-relationship diagram of the database schema.
+| Document | Path |
+| :--- | :--- |
+| Project report (Vietnamese) | [`Report/BaoCaoDoAn.docx`](Report/BaoCaoDoAn.docx) |
+| Database script | [`Database/Data.sql`](Database/Data.sql) |
+| ER diagram | [`Database/Diagram.png`](Database/Diagram.png) |
 
 ---
 
-## 🤝 Contributing
+## ⚠️ Known Limitations
 
-Contributions, issues, and feature requests are welcome! 
-If you would like to contribute:
-
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature/YourFeatureName`).
-3. Commit your changes (`git commit -m 'Add some feature'`).
-4. Push to the branch (`git push origin feature/YourFeatureName`).
-5. Open a Pull Request.
+- The connection string is hard-coded in `DAO/DataProvider.cs` rather than read from `App.config`.
+- Windows-only (.NET Framework + WinForms).
+- No automated tests.
 
 ---
 
-## 👨‍💻 Team & Collaborators
+## 👨‍💻 Team
 
-**Thinh Phat Ho**  
-*Software Engineering Student @ UIT*
-* **GitHub:** [@miyxotkem](https://github.com/miyxotkem)
-* **Focus:** Full-Stack .NET, System Architecture & API Design
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/miyxotkem"><img src="https://github.com/miyxotkem.png" width="90" alt="Hồ Thịnh Phát" /><br /><b>Hồ Thịnh Phát</b></a><br /><sub>Developer</sub></td>
+    <td align="center"><a href="https://github.com/thichcodedao2006"><img src="https://github.com/thichcodedao2006.png" width="90" alt="Phạm Đan Trường" /><br /><b>Phạm Đan Trường</b></a><br /><sub>Developer</sub></td>
+  </tr>
+</table>
 
-**Phạm Đan Trường**  
-*Software Engineering Student @ UIT*
-* **GitHub:** [@thichcodedao2006](https://github.com/thichcodedao2006)
-* **Focus:** Full-Stack .NET, System Architecture & API Design
+---
+
+## 🙏 Acknowledgements
+
+- **Nguyễn Thị Xuân Hương** — instructor of IT008, Faculty of Software Engineering, UIT.
+
+---
+
+## 📜 License
+
+This is an academic project developed for **IT008** at UIT. No open-source license has been granted: all rights reserved by the authors. Please contact the team before reusing the code.
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,100:e50914&height=100&section=footer" width="100%" alt="footer" />
+</p>
